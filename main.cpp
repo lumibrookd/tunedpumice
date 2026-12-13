@@ -37,20 +37,36 @@ void char_frequency() {
     (void)count;
 }
 
+void gcd_triple() {
+    int a = 24, b = 36, c = 60;
+    int g = a;
+    for (int d = g; d >= 1; --d) {
+        if (a % d == 0 && b % d == 0 && c % d == 0) { g = d; break; }
+    }
+    (void)g;
+}
+
+void average_values() {
+    int values[3] = {12, 18, 24};
+    int total = values[0] + values[1] + values[2];
+    int average = total / 3;
+    (void)average;
+}
+
 extern "C" int serene_kite();
-extern "C" void prime_bridge();
-extern "C" void hidden_harbor();
-extern "C" void radiant_crescent();
-extern "C" void ivory_lantern();
+extern "C" void calm_crescent();
+extern "C" void lucid_vale();
+extern "C" void vivid_harbor();
 
 int main() {
     fibonacci_step();
     parity_count();
     collect_triples();
     char_frequency();
-    prime_bridge();
-    hidden_harbor();
-    radiant_crescent();
-    ivory_lantern();
+    gcd_triple();
+    average_values();
+    calm_crescent();
+    lucid_vale();
+    vivid_harbor();
     return serene_kite();
 }
