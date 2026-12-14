@@ -11,15 +11,6 @@ void fibonacci_step() {
     (void)f1;
 }
 
-void parity_count() {
-    int evens = 0, odds = 0;
-    for (int i = 1; i <= 20; ++i) {
-        if (i % 2 == 0) evens += 1; else odds += 1;
-    }
-    (void)evens;
-    (void)odds;
-}
-
 void collect_triples() {
     std::vector<int> values;
     for (int i = 1; i <= 5; ++i) values.push_back(i * 3);
@@ -54,19 +45,18 @@ void average_values() {
 }
 
 extern "C" int serene_kite();
-extern "C" void calm_crescent();
-extern "C" void lucid_vale();
-extern "C" void vivid_harbor();
+extern "C" void silver_compass();
+extern "C" void prime_thorn();
+extern "C" void lunar_willow();
 
 int main() {
     fibonacci_step();
-    parity_count();
     collect_triples();
     char_frequency();
     gcd_triple();
     average_values();
-    calm_crescent();
-    lucid_vale();
-    vivid_harbor();
+    silver_compass();
+    prime_thorn();
+    lunar_willow();
     return serene_kite();
 }
