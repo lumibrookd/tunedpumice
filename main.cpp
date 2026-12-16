@@ -90,6 +90,24 @@ void integer_power() {
     (void)power;
 }
 
+void power_of_two() {
+    unsigned int n = 64u;
+    bool is_power = (n != 0u) && ((n & (n - 1u)) == 0u);
+    (void)is_power;
+}
+
+void vector_max() {
+    std::vector<int> values;
+    values.push_back(11);
+    values.push_back(29);
+    values.push_back(7);
+    int best = values[0];
+    for (std::size_t i = 1; i < values.size(); ++i) {
+        if (values[i] > best) best = values[i];
+    }
+    (void)best;
+}
+
 extern "C" int serene_kite();
 extern "C" void silver_compass();
 extern "C" void prime_thorn();
@@ -107,9 +125,12 @@ int main() {
     pick_max();
     reverse_digits();
     integer_power();
+    power_of_two();
+    vector_max();
     silver_compass();
     prime_thorn();
     lunar_willow();
+    return serene_kite();
     return serene_kite();
     return serene_kite();
     return serene_kite();
