@@ -37,13 +37,6 @@ void gcd_triple() {
     (void)g;
 }
 
-void average_values() {
-    int values[3] = {12, 18, 24};
-    int total = values[0] + values[1] + values[2];
-    int average = total / 3;
-    (void)average;
-}
-
 void shift_left() {
     unsigned int n = 7u;
     unsigned int shifted = n << 4;
@@ -81,12 +74,6 @@ void integer_power() {
     (void)power;
 }
 
-void power_of_two() {
-    unsigned int n = 64u;
-    bool is_power = (n != 0u) && ((n & (n - 1u)) == 0u);
-    (void)is_power;
-}
-
 void vector_max() {
     std::vector<int> values;
     values.push_back(11);
@@ -121,19 +108,18 @@ int main() {
     collect_triples();
     char_frequency();
     gcd_triple();
-    average_values();
     shift_left();
     absolute_diff();
     pick_max();
     reverse_digits();
     integer_power();
-    power_of_two();
     vector_max();
     product_range();
     midpoint_value();
     silver_compass();
     prime_thorn();
     lunar_willow();
+    return serene_kite();
     return serene_kite();
     return serene_kite();
     return serene_kite();
