@@ -98,6 +98,22 @@ void midpoint_value() {
     (void)mid;
 }
 
+void parity_count() {
+    int evens = 0, odds = 0;
+    for (int i = 1; i <= 20; ++i) {
+        if (i % 2 == 0) evens += 1; else odds += 1;
+    }
+    (void)evens;
+    (void)odds;
+}
+
+void average_values() {
+    int values[3] = {12, 18, 24};
+    int total = values[0] + values[1] + values[2];
+    int average = total / 3;
+    (void)average;
+}
+
 extern "C" int serene_kite();
 extern "C" void silver_compass();
 extern "C" void prime_thorn();
@@ -116,9 +132,12 @@ int main() {
     vector_max();
     product_range();
     midpoint_value();
+    parity_count();
+    average_values();
     silver_compass();
     prime_thorn();
     lunar_willow();
+    return serene_kite();
     return serene_kite();
     return serene_kite();
     return serene_kite();
