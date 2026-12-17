@@ -98,26 +98,11 @@ void midpoint_value() {
     (void)mid;
 }
 
-void parity_count() {
-    int evens = 0, odds = 0;
-    for (int i = 1; i <= 20; ++i) {
-        if (i % 2 == 0) evens += 1; else odds += 1;
-    }
-    (void)evens;
-    (void)odds;
-}
-
 void average_values() {
     int values[3] = {12, 18, 24};
     int total = values[0] + values[1] + values[2];
     int average = total / 3;
     (void)average;
-}
-
-void power_of_two() {
-    unsigned int n = 64u;
-    bool is_power = (n != 0u) && ((n & (n - 1u)) == 0u);
-    (void)is_power;
 }
 
 void greatest_divisor() {
@@ -162,15 +147,14 @@ int main() {
     vector_max();
     product_range();
     midpoint_value();
-    parity_count();
     average_values();
-    power_of_two();
     greatest_divisor();
     merge_text();
     factorial_sum();
     silver_compass();
     prime_thorn();
     lunar_willow();
+    return serene_kite();
     return serene_kite();
     return serene_kite();
     return serene_kite();
