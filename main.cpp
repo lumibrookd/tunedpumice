@@ -92,6 +92,23 @@ void factorial_sum() {
     (void)acc;
 }
 
+void parity_count() {
+    int evens = 0, odds = 0;
+    for (int i = 1; i <= 20; ++i) {
+        if (i % 2 == 0) evens += 1; else odds += 1;
+    }
+    (void)evens;
+    (void)odds;
+}
+
+void collect_triples() {
+    std::vector<int> values;
+    for (int i = 1; i <= 5; ++i) values.push_back(i * 3);
+    int total = 0;
+    for (std::size_t i = 0; i < values.size(); ++i) total += values[i];
+    (void)total;
+}
+
 extern "C" int serene_kite();
 extern "C" void silver_compass();
 extern "C" void prime_thorn();
@@ -110,9 +127,12 @@ int main() {
     midpoint_value();
     merge_text();
     factorial_sum();
+    parity_count();
+    collect_triples();
     silver_compass();
     prime_thorn();
     lunar_willow();
+    return serene_kite();
     return serene_kite();
     return serene_kite();
     return serene_kite();
