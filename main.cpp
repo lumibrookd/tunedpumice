@@ -11,14 +11,6 @@ void fibonacci_step() {
     (void)f1;
 }
 
-void collect_triples() {
-    std::vector<int> values;
-    for (int i = 1; i <= 5; ++i) values.push_back(i * 3);
-    int total = 0;
-    for (std::size_t i = 0; i < values.size(); ++i) total += values[i];
-    (void)total;
-}
-
 void char_frequency() {
     std::string text = "banana";
     int count = 0;
@@ -86,16 +78,6 @@ void midpoint_value() {
     (void)mid;
 }
 
-void greatest_divisor() {
-    int a = 48, b = 18;
-    while (b != 0) {
-        int t = a % b;
-        a = b;
-        b = t;
-    }
-    (void)a;
-}
-
 void merge_text() {
     std::string a = "quiet";
     std::string b = "stone";
@@ -117,7 +99,6 @@ extern "C" void lunar_willow();
 
 int main() {
     fibonacci_step();
-    collect_triples();
     char_frequency();
     gcd_triple();
     shift_left();
@@ -127,12 +108,12 @@ int main() {
     integer_power();
     product_range();
     midpoint_value();
-    greatest_divisor();
     merge_text();
     factorial_sum();
     silver_compass();
     prime_thorn();
     lunar_willow();
+    return serene_kite();
     return serene_kite();
     return serene_kite();
     return serene_kite();
