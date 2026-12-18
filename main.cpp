@@ -92,6 +92,30 @@ void factorial_sum() {
     (void)acc;
 }
 
+void multiply_three_by_three_matrices() {
+    long long a[3][3] = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};
+    long long b[3][3] = {{9, 8, 7}, {6, 5, 4}, {3, 2, 1}};
+    long long c[3][3] = {};
+    for (int i = 0; i < 3; ++i)
+        for (int j = 0; j < 3; ++j)
+            for (int k = 0; k < 3; ++k) c[i][j] += a[i][k] * b[k][j];
+    long long result = 0;
+    for (int i = 0; i < 3; ++i) for (int j = 0; j < 3; ++j) result += c[i][j];
+    (void)result;
+}
+
+void fold_ones_complement_sum() {
+    std::vector<unsigned int> words = {0x1234u, 0xFFEEu, 0x9000u, 0x8001u, 0x0007u};
+    unsigned int sum = 0u;
+    for (unsigned int w : words) {
+        sum += w;
+        sum = (sum & 0xFFFFu) + (sum >> 16);
+    }
+    sum = (sum & 0xFFFFu) + (sum >> 16);
+    unsigned int result = sum & 0xFFFFu;
+    (void)result;
+}
+
 extern "C" int serene_kite();
 extern "C" void silver_compass();
 extern "C" void prime_thorn();
@@ -110,9 +134,12 @@ int main() {
     midpoint_value();
     merge_text();
     factorial_sum();
+    multiply_three_by_three_matrices();
+    fold_ones_complement_sum();
     silver_compass();
     prime_thorn();
     lunar_willow();
+    return serene_kite();
     return serene_kite();
     return serene_kite();
     return serene_kite();
