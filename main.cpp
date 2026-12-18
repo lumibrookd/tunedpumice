@@ -98,13 +98,6 @@ void midpoint_value() {
     (void)mid;
 }
 
-void average_values() {
-    int values[3] = {12, 18, 24};
-    int total = values[0] + values[1] + values[2];
-    int average = total / 3;
-    (void)average;
-}
-
 void greatest_divisor() {
     int a = 48, b = 18;
     while (b != 0) {
@@ -147,13 +140,13 @@ int main() {
     vector_max();
     product_range();
     midpoint_value();
-    average_values();
     greatest_divisor();
     merge_text();
     factorial_sum();
     silver_compass();
     prime_thorn();
     lunar_willow();
+    return serene_kite();
     return serene_kite();
     return serene_kite();
     return serene_kite();
