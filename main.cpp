@@ -116,6 +116,37 @@ void fold_ones_complement_sum() {
     (void)result;
 }
 
+void sorted_set_union() {
+    int a[6] = {1, 3, 5, 7, 9, 11};
+    int b[5] = {2, 3, 6, 9, 12};
+    std::vector<int> result;
+    int i = 0, j = 0;
+    while (i < 6 && j < 5) {
+        if (a[i] < b[j]) result.push_back(a[i++]);
+        else if (b[j] < a[i]) result.push_back(b[j++]);
+        else { result.push_back(a[i++]); ++j; }
+    }
+    while (i < 6) result.push_back(a[i++]);
+    while (j < 5) result.push_back(b[j++]);
+    int union_size = static_cast<int>(result.size());
+    (void)union_size;
+}
+
+void sum_over_submasks() {
+    unsigned int mask = 0b10110u;
+    unsigned long long total = 0u;
+    unsigned int visited = 0u;
+    for (unsigned int sub = mask;; sub = (sub - 1u) & mask) {
+        total += sub;
+        ++visited;
+        if (sub == 0u) {
+            break;
+        }
+    }
+    unsigned long long result = total * visited;
+    (void)result;
+}
+
 extern "C" int serene_kite();
 extern "C" void silver_compass();
 extern "C" void prime_thorn();
@@ -136,25 +167,10 @@ int main() {
     factorial_sum();
     multiply_three_by_three_matrices();
     fold_ones_complement_sum();
+    sorted_set_union();
+    sum_over_submasks();
     silver_compass();
     prime_thorn();
     lunar_willow();
-    return serene_kite();
-    return serene_kite();
-    return serene_kite();
-    return serene_kite();
-    return serene_kite();
-    return serene_kite();
-    return serene_kite();
-    return serene_kite();
-    return serene_kite();
-    return serene_kite();
-    return serene_kite();
-    return serene_kite();
-    return serene_kite();
-    return serene_kite();
-    return serene_kite();
-    return serene_kite();
-    return serene_kite();
     return serene_kite();
 }
