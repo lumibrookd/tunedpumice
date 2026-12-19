@@ -35,12 +35,6 @@ void shift_left() {
     (void)shifted;
 }
 
-void absolute_diff() {
-    int a = 41, b = 90;
-    int diff = (a > b) ? (a - b) : (b - a);
-    (void)diff;
-}
-
 void pick_max() {
     int a = 17, b = 42, c = 8;
     int m = a;
@@ -104,18 +98,6 @@ void multiply_three_by_three_matrices() {
     (void)result;
 }
 
-void fold_ones_complement_sum() {
-    std::vector<unsigned int> words = {0x1234u, 0xFFEEu, 0x9000u, 0x8001u, 0x0007u};
-    unsigned int sum = 0u;
-    for (unsigned int w : words) {
-        sum += w;
-        sum = (sum & 0xFFFFu) + (sum >> 16);
-    }
-    sum = (sum & 0xFFFFu) + (sum >> 16);
-    unsigned int result = sum & 0xFFFFu;
-    (void)result;
-}
-
 void sorted_set_union() {
     int a[6] = {1, 3, 5, 7, 9, 11};
     int b[5] = {2, 3, 6, 9, 12};
@@ -157,7 +139,6 @@ int main() {
     char_frequency();
     gcd_triple();
     shift_left();
-    absolute_diff();
     pick_max();
     reverse_digits();
     integer_power();
@@ -166,7 +147,6 @@ int main() {
     merge_text();
     factorial_sum();
     multiply_three_by_three_matrices();
-    fold_ones_complement_sum();
     sorted_set_union();
     sum_over_submasks();
     silver_compass();
