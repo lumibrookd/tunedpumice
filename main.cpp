@@ -129,6 +129,32 @@ void sum_over_submasks() {
     (void)result;
 }
 
+void fold_ones_complement_sum() {
+    std::vector<unsigned int> words = {0x1234u, 0xFFEEu, 0x9000u, 0x8001u, 0x0007u};
+    unsigned int sum = 0u;
+    for (unsigned int w : words) {
+        sum += w;
+        sum = (sum & 0xFFFFu) + (sum >> 16);
+    }
+    sum = (sum & 0xFFFFu) + (sum >> 16);
+    unsigned int result = sum & 0xFFFFu;
+    (void)result;
+}
+
+void compute_bit_rank() {
+    unsigned int word = 0b1101011011u;
+    unsigned int position = 6u;
+    unsigned int prefix_mask = (1u << position) - 1u;
+    unsigned int prefix = word & prefix_mask;
+    int rank = 0;
+    while (prefix != 0u) {
+        prefix &= prefix - 1u;
+        ++rank;
+    }
+    int result = rank;
+    (void)result;
+}
+
 extern "C" int serene_kite();
 extern "C" void silver_compass();
 extern "C" void prime_thorn();
@@ -149,6 +175,8 @@ int main() {
     multiply_three_by_three_matrices();
     sorted_set_union();
     sum_over_submasks();
+    fold_ones_complement_sum();
+    compute_bit_rank();
     silver_compass();
     prime_thorn();
     lunar_willow();
