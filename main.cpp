@@ -155,6 +155,41 @@ void compute_bit_rank() {
     (void)result;
 }
 
+void find_grid_shortest_path_bfs() {
+    std::vector<std::string> maze = {"S.#..", "..#..", ".##.#", "....#", ".###E"};
+    int rows = 5, cols = 5;
+    std::vector<int> dist(rows * cols, -1), queue;
+    int target = -1;
+    for (int i = 0; i < rows * cols; ++i) {
+        if (maze[i / cols][i % cols] == 'S') { queue.push_back(i); dist[i] = 0; }
+        if (maze[i / cols][i % cols] == 'E') target = i;
+    }
+    for (std::size_t h = 0; h < queue.size(); ++h) {
+        int cur = queue[h], r = cur / cols, c = cur % cols;
+        for (int k = 0; k < 4; ++k) {
+            int nr = r + (k == 0) - (k == 1), nc = c + (k == 2) - (k == 3);
+            if (nr < 0 || nc < 0 || nr >= rows || nc >= cols) continue;
+            int next = nr * cols + nc;
+            if (maze[nr][nc] != '#' && dist[next] < 0) { dist[next] = dist[cur] + 1; queue.push_back(next); }
+        }
+    }
+    int result = target >= 0 ? dist[target] : -1;
+    (void)result;
+}
+
+void decode_gray_to_binary() {
+    unsigned int gray = 0x2Au;
+    unsigned int binary = gray;
+    for (unsigned int shift = 1u; shift < 32u; shift <<= 1) {
+        binary ^= binary >> shift;
+    }
+    unsigned int check = binary ^ (binary >> 1);
+    bool round_trip = check == gray;
+    unsigned int result = binary;
+    (void)round_trip;
+    (void)result;
+}
+
 extern "C" int serene_kite();
 extern "C" void silver_compass();
 extern "C" void prime_thorn();
@@ -177,6 +212,8 @@ int main() {
     sum_over_submasks();
     fold_ones_complement_sum();
     compute_bit_rank();
+    find_grid_shortest_path_bfs();
+    decode_gray_to_binary();
     silver_compass();
     prime_thorn();
     lunar_willow();
