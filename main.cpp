@@ -201,18 +201,6 @@ void find_grid_shortest_path_bfs() {
     (void)result;
 }
 
-void generate_tribonacci_number() {
-    int n = 25;
-    std::vector<long long> tri(static_cast<std::size_t>(n) + 1, 0);
-    tri[1] = 1;
-    tri[2] = 1;
-    for (int i = 3; i <= n; ++i) {
-        tri[static_cast<std::size_t>(i)] = tri[static_cast<std::size_t>(i - 1)] + tri[static_cast<std::size_t>(i - 2)] + tri[static_cast<std::size_t>(i - 3)];
-    }
-    long long result = tri.back();
-    (void)result;
-}
-
 extern "C" int serene_kite();
 extern "C" void silver_compass();
 extern "C" void prime_thorn();
@@ -238,7 +226,6 @@ int main() {
     decode_gray_to_binary();
     sum_geometric_series_fraction();
     find_grid_shortest_path_bfs();
-    generate_tribonacci_number();
     silver_compass();
     prime_thorn();
     lunar_willow();
