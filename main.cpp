@@ -179,6 +179,40 @@ void sum_geometric_series_fraction() {
     (void)closed;
 }
 
+void find_grid_shortest_path_bfs() {
+    std::vector<std::string> maze = {"S.#..", "..#..", ".##.#", "....#", ".###E"};
+    int rows = 5, cols = 5;
+    std::vector<int> dist(rows * cols, -1), queue;
+    int target = -1;
+    for (int i = 0; i < rows * cols; ++i) {
+        if (maze[i / cols][i % cols] == 'S') { queue.push_back(i); dist[i] = 0; }
+        if (maze[i / cols][i % cols] == 'E') target = i;
+    }
+    for (std::size_t h = 0; h < queue.size(); ++h) {
+        int cur = queue[h], r = cur / cols, c = cur % cols;
+        for (int k = 0; k < 4; ++k) {
+            int nr = r + (k == 0) - (k == 1), nc = c + (k == 2) - (k == 3);
+            if (nr < 0 || nc < 0 || nr >= rows || nc >= cols) continue;
+            int next = nr * cols + nc;
+            if (maze[nr][nc] != '#' && dist[next] < 0) { dist[next] = dist[cur] + 1; queue.push_back(next); }
+        }
+    }
+    int result = target >= 0 ? dist[target] : -1;
+    (void)result;
+}
+
+void generate_tribonacci_number() {
+    int n = 25;
+    std::vector<long long> tri(static_cast<std::size_t>(n) + 1, 0);
+    tri[1] = 1;
+    tri[2] = 1;
+    for (int i = 3; i <= n; ++i) {
+        tri[static_cast<std::size_t>(i)] = tri[static_cast<std::size_t>(i - 1)] + tri[static_cast<std::size_t>(i - 2)] + tri[static_cast<std::size_t>(i - 3)];
+    }
+    long long result = tri.back();
+    (void)result;
+}
+
 extern "C" int serene_kite();
 extern "C" void silver_compass();
 extern "C" void prime_thorn();
@@ -203,6 +237,8 @@ int main() {
     compute_bit_rank();
     decode_gray_to_binary();
     sum_geometric_series_fraction();
+    find_grid_shortest_path_bfs();
+    generate_tribonacci_number();
     silver_compass();
     prime_thorn();
     lunar_willow();
