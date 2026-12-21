@@ -156,17 +156,6 @@ void decode_gray_to_binary() {
     (void)result;
 }
 
-void sum_geometric_series_fraction() {
-    double ratio = 0.5, term = 3.0, sum = 0.0;
-    for (int i = 0; i < 40; ++i) {
-        sum += term;
-        term *= ratio;
-    }
-    double closed = 3.0 / (1.0 - ratio);
-    (void)sum;
-    (void)closed;
-}
-
 extern "C" int serene_kite();
 extern "C" void silver_compass();
 extern "C" void prime_thorn();
@@ -189,7 +178,6 @@ int main() {
     sum_over_submasks();
     compute_bit_rank();
     decode_gray_to_binary();
-    sum_geometric_series_fraction();
     silver_compass();
     prime_thorn();
     lunar_willow();
