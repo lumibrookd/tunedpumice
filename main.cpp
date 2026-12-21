@@ -129,18 +129,6 @@ void sum_over_submasks() {
     (void)result;
 }
 
-void fold_ones_complement_sum() {
-    std::vector<unsigned int> words = {0x1234u, 0xFFEEu, 0x9000u, 0x8001u, 0x0007u};
-    unsigned int sum = 0u;
-    for (unsigned int w : words) {
-        sum += w;
-        sum = (sum & 0xFFFFu) + (sum >> 16);
-    }
-    sum = (sum & 0xFFFFu) + (sum >> 16);
-    unsigned int result = sum & 0xFFFFu;
-    (void)result;
-}
-
 void compute_bit_rank() {
     unsigned int word = 0b1101011011u;
     unsigned int position = 6u;
@@ -179,28 +167,6 @@ void sum_geometric_series_fraction() {
     (void)closed;
 }
 
-void find_grid_shortest_path_bfs() {
-    std::vector<std::string> maze = {"S.#..", "..#..", ".##.#", "....#", ".###E"};
-    int rows = 5, cols = 5;
-    std::vector<int> dist(rows * cols, -1), queue;
-    int target = -1;
-    for (int i = 0; i < rows * cols; ++i) {
-        if (maze[i / cols][i % cols] == 'S') { queue.push_back(i); dist[i] = 0; }
-        if (maze[i / cols][i % cols] == 'E') target = i;
-    }
-    for (std::size_t h = 0; h < queue.size(); ++h) {
-        int cur = queue[h], r = cur / cols, c = cur % cols;
-        for (int k = 0; k < 4; ++k) {
-            int nr = r + (k == 0) - (k == 1), nc = c + (k == 2) - (k == 3);
-            if (nr < 0 || nc < 0 || nr >= rows || nc >= cols) continue;
-            int next = nr * cols + nc;
-            if (maze[nr][nc] != '#' && dist[next] < 0) { dist[next] = dist[cur] + 1; queue.push_back(next); }
-        }
-    }
-    int result = target >= 0 ? dist[target] : -1;
-    (void)result;
-}
-
 extern "C" int serene_kite();
 extern "C" void silver_compass();
 extern "C" void prime_thorn();
@@ -221,11 +187,9 @@ int main() {
     multiply_three_by_three_matrices();
     sorted_set_union();
     sum_over_submasks();
-    fold_ones_complement_sum();
     compute_bit_rank();
     decode_gray_to_binary();
     sum_geometric_series_fraction();
-    find_grid_shortest_path_bfs();
     silver_compass();
     prime_thorn();
     lunar_willow();
