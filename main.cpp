@@ -201,18 +201,6 @@ void sum_geometric_series_fraction() {
     (void)closed;
 }
 
-void generate_tribonacci_number() {
-    int n = 25;
-    std::vector<long long> tri(static_cast<std::size_t>(n) + 1, 0);
-    tri[1] = 1;
-    tri[2] = 1;
-    for (int i = 3; i <= n; ++i) {
-        tri[static_cast<std::size_t>(i)] = tri[static_cast<std::size_t>(i - 1)] + tri[static_cast<std::size_t>(i - 2)] + tri[static_cast<std::size_t>(i - 3)];
-    }
-    long long result = tri.back();
-    (void)result;
-}
-
 void absolute_value_branchless() {
     int values[5] = {-17, 42, 0, -300, 9};
     int checksum = 0;
@@ -264,7 +252,6 @@ int main() {
     fold_ones_complement_sum();
     find_grid_shortest_path_bfs();
     sum_geometric_series_fraction();
-    generate_tribonacci_number();
     absolute_value_branchless();
     count_words_in_sentence();
     silver_compass();
