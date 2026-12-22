@@ -213,6 +213,32 @@ void generate_tribonacci_number() {
     (void)result;
 }
 
+void absolute_value_branchless() {
+    int values[5] = {-17, 42, 0, -300, 9};
+    int checksum = 0;
+    for (int i = 0; i < 5; ++i) {
+        int mask = values[i] >> 31;
+        int magnitude = (values[i] + mask) ^ mask;
+        checksum += magnitude * (i + 1);
+    }
+    int result = checksum;
+    (void)result;
+}
+
+void count_words_in_sentence() {
+    std::string sentence = "Pack my box with five dozen liquor jugs";
+    int words = 0;
+    bool inside = false;
+    for (char c : sentence) {
+        bool is_space = (c == ' ' || c == '\t');
+        if (!is_space && !inside) ++words;
+        inside = !is_space;
+    }
+    double avg_len = words > 0 ? static_cast<double>(sentence.size() - static_cast<std::size_t>(words - 1)) / words : 0.0;
+    (void)avg_len;
+    (void)words;
+}
+
 extern "C" int serene_kite();
 extern "C" void silver_compass();
 extern "C" void prime_thorn();
@@ -239,6 +265,8 @@ int main() {
     find_grid_shortest_path_bfs();
     sum_geometric_series_fraction();
     generate_tribonacci_number();
+    absolute_value_branchless();
+    count_words_in_sentence();
     silver_compass();
     prime_thorn();
     lunar_willow();
