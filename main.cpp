@@ -227,6 +227,32 @@ void count_words_in_sentence() {
     (void)words;
 }
 
+void generate_tribonacci_number() {
+    int n = 25;
+    std::vector<long long> tri(static_cast<std::size_t>(n) + 1, 0);
+    tri[1] = 1;
+    tri[2] = 1;
+    for (int i = 3; i <= n; ++i) {
+        tri[static_cast<std::size_t>(i)] = tri[static_cast<std::size_t>(i - 1)] + tri[static_cast<std::size_t>(i - 2)] + tri[static_cast<std::size_t>(i - 3)];
+    }
+    long long result = tri.back();
+    (void)result;
+}
+
+void pigeonhole_sort_range() {
+    int items[9] = {-3, 5, 0, -1, 2, 5, -3, 4, 1};
+    int mn = items[0], mx = items[0];
+    for (int x : items) { mn = x < mn ? x : mn; mx = x > mx ? x : mx; }
+    int holes[16] = {0};
+    for (int x : items) ++holes[x - mn];
+    int idx = 0;
+    for (int h = 0; h <= mx - mn; ++h)
+        while (holes[h]-- > 0) items[idx++] = h + mn;
+    long alternating = 0;
+    for (int i = 0; i < 9; ++i) alternating += (i % 2 == 0 ? 1 : -1) * items[i];
+    (void)alternating;
+}
+
 extern "C" int serene_kite();
 extern "C" void silver_compass();
 extern "C" void prime_thorn();
@@ -254,6 +280,8 @@ int main() {
     sum_geometric_series_fraction();
     absolute_value_branchless();
     count_words_in_sentence();
+    generate_tribonacci_number();
+    pigeonhole_sort_range();
     silver_compass();
     prime_thorn();
     lunar_willow();
