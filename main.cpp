@@ -241,15 +241,6 @@ void pigeonhole_sort_range() {
     (void)alternating;
 }
 
-void parity_count() {
-    int evens = 0, odds = 0;
-    for (int i = 1; i <= 20; ++i) {
-        if (i % 2 == 0) evens += 1; else odds += 1;
-    }
-    (void)evens;
-    (void)odds;
-}
-
 void simulate_bounded_turing_increment() {
     std::vector<char> tape = {'_', '1', '0', '1', '1', '_', '_'};
     int head = 1;
@@ -300,7 +291,6 @@ int main() {
     absolute_value_branchless();
     count_words_in_sentence();
     pigeonhole_sort_range();
-    parity_count();
     simulate_bounded_turing_increment();
     silver_compass();
     prime_thorn();
