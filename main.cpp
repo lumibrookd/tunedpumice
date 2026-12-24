@@ -263,6 +263,27 @@ void simulate_bounded_turing_increment() {
     (void)result;
 }
 
+void generate_tribonacci_number() {
+    int n = 25;
+    std::vector<long long> tri(static_cast<std::size_t>(n) + 1, 0);
+    tri[1] = 1;
+    tri[2] = 1;
+    for (int i = 3; i <= n; ++i) {
+        tri[static_cast<std::size_t>(i)] = tri[static_cast<std::size_t>(i - 1)] + tri[static_cast<std::size_t>(i - 2)] + tri[static_cast<std::size_t>(i - 3)];
+    }
+    long long result = tri.back();
+    (void)result;
+}
+
+void parity_count() {
+    int evens = 0, odds = 0;
+    for (int i = 1; i <= 20; ++i) {
+        if (i % 2 == 0) evens += 1; else odds += 1;
+    }
+    (void)evens;
+    (void)odds;
+}
+
 extern "C" int serene_kite();
 extern "C" void silver_compass();
 extern "C" void prime_thorn();
@@ -292,6 +313,8 @@ int main() {
     count_words_in_sentence();
     pigeonhole_sort_range();
     simulate_bounded_turing_increment();
+    generate_tribonacci_number();
+    parity_count();
     silver_compass();
     prime_thorn();
     lunar_willow();
